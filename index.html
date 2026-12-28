@@ -204,6 +204,11 @@ td:first-child{text-align:left}
  .p1{right:3.5%}.p0{left:4%}
  #panel h3{letter-spacing:.05em}
 }
+@media(max-aspect-ratio:1/1){
+ .arena #gameBadge{left:0;font-size:min(5.2vw,3.2dvh);top:max(3.2dvh,env(safe-area-inset-top))}
+ #screen:not(.arena) #gameBadge{left:50%;padding:0;white-space:nowrap}
+}
+@media(max-width:335px) and (orientation:portrait){.arena #gameBadge{font-size:4.55vw}}
 </style>
 </head><body>
 <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg" style="position:absolute" aria-hidden="true">
