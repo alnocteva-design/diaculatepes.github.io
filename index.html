@@ -235,7 +235,7 @@ h1 em:before,h1 em:after{content:'';width:2.3em;display:inline-block;background:
  #screen.arena #gameBadge{font-size:3.9vw;max-width:48vw;line-height:1;top:2.5%}
  #screen:not(.arena) #gameBadge{font-size:4.5vw;width:max-content}
 }
-</style>
+#chapter{position:absolute;top:3%;left:50%;translate:-50%;background:#180d29e6;color:#ffe2ee;padding:.48em 1em;border:1px solid #ff95b877;border-radius:2em;white-space:nowrap;font-size:min(2.5vh,2vw)}@media(max-aspect-ratio:1/1){#chapter{top:18%;font-size:min(3.8vw,2.1vh)}#screen:not(.arena) #gameBadge{display:none}#box{padding:.7em 1em 1.4em;font-size:min(4.3vw,2.5vh)}}@media(max-height:500px) and (orientation:landscape){#box{font-size:3.35vh;height:25%;padding:.7em 1em 1.3em}}</style>
 </head><body>
 <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg" style="position:absolute" aria-hidden="true">
  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.7q0-2 2-1l15 8.4q1.5 1 0 2L7 21.5q-2 1-2-1z" stroke="none"/></symbol>
@@ -281,7 +281,7 @@ h1 em:before,h1 em:after{content:'';width:2.3em;display:inline-block;background:
   <canvas id="battle" width="1600" height="900"></canvas>
   <div id="gameBadge"><svg class="ico"><use href="#heart"/></svg>HORIATIKI VS TURKISH DELIGHT</div>
   <div id="mobileNote">Arenayı daha büyük görmek için telefonunu yatay çevir.</div>
-  <div id="scene" hidden>
+  <div id="scene" hidden><div id="chapter"></div>
     <button class="skip plain" id="pass">Atla <svg class="ico"><use href="#skip"/></svg></button>
     <button id="box"><span id="who"></span><span id="line"></span><span id="next"></span></button>
   </div>
@@ -325,41 +325,89 @@ safe-buffer/index.js:
 'use strict';
 const $=s=>document.getElementById(s), cv=$('battle'), c=cv.getContext('2d')
 const names=['Diacula','Pusheenessor Toprak'], short=['Diacula','Toprak'], colors=['#ff378e','#38edff']
+const chapters=['Yanlış koordinatlar','Pati izi','İki kaşık']
 const stories=[
- [[1,'bebeğim bi deney yapıcaz. karşıma geç tmm mı'],
- [0,'askim gözlügünü düzelttin yine. eyvah'],
- [1,'yep yep. bu sefer bi vampirin ne kadar yükseğe zıplayabildiğini ölçücem'],
- [0,'ısırınca mı durduruyosun kronometreyi'],
- [1,'...ısırma kısmı deneyde yoktu yalnız'],
- [0,'hihihihi şimdi var']],
- [[0,'TOPRAK'],
- [1,'efendim minik vampirim'],
- [0,'arkanda kedi var bi saniye çekilir msn'],
- [1,'bebeğim beni yenmek için böyle numaralara gerek yok kdksksks'],
- [0,'ya ciddiyim kuyruğunu gördüm'],
- [1,'...o benim önlüğümün ucu'],
- [0,'o zaman seni seviyim gel buraya hihihihi']],
- [[1,'evil scientist kariyerimin en büyük icadını açıklıyorum'],
- [0,'dinliom minik yunanikim'],
- [1,'mesafeyi sıfıra indiren bi cihaz. şu düğmeye basınca direkt yanımdasın'],
- [0,'askim o benim zıplama tuşum'],
- [1,'yep yep. fiziğini ben hesapladım ama'],
- [0,'dur bi denicem çekilme sakınnn']]
+ [[0,'toprak'],
+ [0,'ben sana “keşke şu an yanımda olsan” dedim'],
+ [0,'niye bi kalenin tepesindeyiz 😭'],
+ [1,'öncelikle… iyi geceler bebeğim'],
+ [0,'öncelikle gözlüğünün sağ tarafı tütüyo'],
+ [1,'kdksksks o düzelir. bak aramızdaki mesafeyi ölçebilir misin'],
+ [0,'bir adım falan. niye'],
+ [1,'çünkü beş saniye önce kendi odalarımızdaydık'],
+ [0,'AŞKIM SEN IŞINLANMAYI MI BULDUN'],
+ [1,'yep yep. cihazın iki ucu var. bende horiatiki, sende turkish delight'],
+ [0,'peki minik yunanikim neden senin odan yerine buraya geldik'],
+ [1,'konum olarak “minik vampirimin evi” yazdım. çok düz düşünüyo alet'],
+ [0,'hihihihi. peki şu geri sayım ne'],
+ [1,'dolunay batınca geri dönüyoruz. kalmak için şu üç boş kalbi doldurmamız lazım'],
+ [0,'ilkinde “yüksekten temas” yazıyo. eğil bi saniye'],
+ [1,'bebeğim zıplayarak ısırmak yok tmm mı'],
+ [0,'o zaman kaç']],
+ [[1,'şimdi hiç kıpırdama. ikinci kalp sesle çalışıyo'],
+ [0,'miyav'],
+ [1,'aşkım daha frekansı ayarlamadım'],
+ [0,'onu ben demedim'],
+ [1,'...'],
+ [0,'KEDİİİİ'],
+ [1,'bebeğim bi saniye. boynunda sallanan şey benim cihazın pili mi'],
+ [0,'evet evet. bak pati atınca kalp yanıyo'],
+ [1,'gördüm. sen de gördün dimi beni bırakıp kediye ne kadar hızlı koştuğunu'],
+ [0,'awww kıskandın mı sen'],
+ [1,'yok ya. bilimsel olarak hızını merak ettim'],
+ [0,'gel bakim. aynı anda pati atarsak geri verecek bence'],
+ [1,'ben fizikçiyim. şu an bi kediyle pazarlık yapıyorum'],
+ [0,'ve kaybediosun hihihihi']],
+ [[0,'askim üçüncü kalbin altında bi ses kaydı var. açıyom'],
+ [1,'hayır hayır HAYIR onu açma'],
+ [0,'“deneme kırk iki. bu sefer olursa kapıyı çal. elindeki…”'],
+ [0,'“…sufleyi düşürme.”'],
+ [1,'...devamında bi şey yok zaten'],
+ [0,'toprak sen kaç gecedir uğraşıyosun bununla'],
+ [1,'hani bi gün sufle yapcam demiştin ya'],
+ [1,'ben de keşke fırından çıkınca yetişebilsem dedim. soğumadan yani'],
+ [0,'yaaaaaa. sen gelirsen ben bi tane daha yaparım zaten'],
+ [1,'biliyorum bebeğim. ben o ilk kaşığa yetişmek istedim'],
+ [0,'...bi dk. üçüncü kalpte niye iki tane düğme var'],
+ [1,'aynı anda basıcaz. ama birbirimize dokunmazsak cihaz bizi ayrı ayrı geri yollar'],
+ [0,'o zaman son bi düello. kazanan iki düğmeye de basıcak'],
+ [1,'kaybeden napıcak'],
+ [0,'kazananı sıkı sıkı tutucak. hesapla bakalım şimdi nasıl ayırıcak bizi']]
 ]
-const finals=[
- [[1,'damnn. gözlüğüm nerde'],
- [0,'bende hihihihi. kaç parmak gösteriom'],
- [1,'bilmiyorum ama gülümsediğini görebiliyorum bebeğim'],
- [0,'yaaaaa. al gözlüğünü. bi daha söyle onu']],
- [[0,'itiraz ediyorum. gözlügünü düzeltince dikkatimi dağıtıosun'],
- [1,'yep yep. özel gücüm o zaten'],
- [0,'evil scientist erkeğe düşmenin sonuçları...'],
- [1,'gel bebeğim bi de sarılınca ne oluyo ona bakalım']],
- [[0,'aynı anda yere düştük askim kalksana'],
- [1,'yok böyle iyi. ayı gördün mü'],
- [0,'yes yes. bi tık yana kay o zaman'],
- [1,'gel minik vampirim. sabah olmadan kaldırırım seni']]
+const endings=[
+ [
+  [[0,'ısırmadım bak. burnuna bi tane öpücük kondurdum'],[1,'damnn. ilk kalp doldu, benimki de durdu bi an']],
+  [[1,'yakaladım seni. inmek ister misin'],[0,'hayır sırtında kalıcam. ilk kalp de yandı zaten hihihihi']],
+  [[0,'kafalarımız birbirine çarptı ya 😭'],[1,'ilk kalp yandı ama. yüksekten temas sayılıyomuş']]
+ ],
+ [
+  [[0,'hihihihi gördün mü son patiyi'],[1,'gördüm bebeğim. kedi de seni alkışladı sanırım']],
+  [[1,'yep yep. son pati benden'],[0,'ya sen resmen kediyle takım oldun']],
+  [[0,'aynı anda vurduk!!'],[1,'ve kedi de aynı anda ikimizi birden tırmaladı kdksks']]
+ ],
+ [
+  [[0,'kazandım. sarıl şimdi'],[1,'bırakmam ama'],[0,'zaten bütün plan o aşkım']],
+  [[1,'iki düğme de bende. hazır mısın minik vampirim'],[0,'bi saniye önlüğünün içine gircem'],[1,'kdksksks tamamdır. şimdi tam oldu']],
+  [[1,'aynı anda düştük. düğmelere kim basıcak'],[0,'şşşt bak bizimki geliyo'],[1,'iki pati… iki düğme… sen bi dâhisin minik kedi']]
+ ]
 ]
+const epilogues=[
+ [[1,'şey… az önce cebimde bi şey vardı'],[0,'niye o çalılardan miyav sesi geliyo']],
+ [[1,'pili bıraktı! ikinci kalp de doldu'],[0,'dur. pilin arkasına niye benim adımı kazıdın'],[1,'onu birazdan anlatırım. ay batıyo, gel']],
+ [[0,'...toprak?'],[1,'burdayım'],[0,'burası benim mutfağım. SEN BENİM MUTFAĞIMDASIN'],[1,'yep yep. bi de arkana dön'],[0,'sufle… hâlâ sıcak. iki tane de kaşık koymuşsun'],[1,'bu arada ışınlanmanın çok ufak bi yan etkisi var'],[0,'noldu'],[1,'mutfakta artık bi kedimiz var'],[0,'hihihihi. bi daha basıyım mı'],[1,'yok bebeğim. biraz burada kalalım'],[0,'yes yes. ilk kaşık senin ♡']]
+]
+const finales=endings.map((row,i)=>row.map(branch=>branch.concat(epilogues[i])))
+const echoes=[
+ [],
+ ['burnumdaki öpücüğün izini silmeden denicem bunu','sırtımdan inmesen de olur bebeğim','kafam hâlâ zonkluyo bu arada'],
+ ['son patiyi ben attım diye şifreyi de ben çözdüm','kediyle takım oldun ama şifreyi ben çözdüm','kolumdaki pati izine bakarken şifreyi buldum']
+]
+function sceneLines(g){
+ if(g.phase==='end')return finales[g.story]?.[g.win]
+ const base=stories[g.story]
+ if(g.story&&echoes[g.story]?.[g.previous])return [[g.story===1?1:0,echoes[g.story][g.previous]],...base]
+ return base
+}
 const LEFT=1,RIGHT=2,JUMP=4,GUARD=8,HIT=16,POWER=32
 const floor=744, step=1/120, maxX=1485, minX=115
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
@@ -369,7 +417,7 @@ let prevT=0,bank=0,dialogTime=0,shownLine='', renderX=[0,0]
 const touchUI=matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0
 const lowMotion=matchMedia('(prefers-reduced-motion: reduce)').matches
 const isHost=()=>mode==='host', online=()=>isHost()||mode==='guest'
-const lines=()=>G.phase==='end'?finals[G.win]:stories[G.story]
+const lines=()=>sceneLines(G)
 const talking=()=>G&&(G.phase==='intro'||G.phase==='end')
 function resetKeys(){
  held=[0,0];taps=[0,0];remote=remoteTap=prevRemote=0;pointerBits.clear();keys.clear()
@@ -377,7 +425,7 @@ function resetKeys(){
 }
 function startMatch(story=0){
  round++
- G={phase:'intro',line:0,story,clock:60,stop:false,win:-1,time:0,phaseTime:0,shots:[],players:[0,1].map(i=>({
+ G={previous:story?G?.win:-1,phase:'intro',line:0,story,clock:60,stop:false,win:-1,time:0,phaseTime:0,shots:[],players:[0,1].map(i=>({
   x:i?1190:410,y:0,v:0,vy:0,knock:0,hp:100,face:i?-1:1,attack:0,delay:0,stun:0,guard:false,guardAge:0,energy:100,jumping:false,combo:0,chain:0,quip:'',bubble:0,anim:0,flinch:0,tag:0
  }))}
  sparks=[];shake=flash=freeze=bank=0;think=1.05;aiChoice=0;resetKeys()
@@ -886,7 +934,7 @@ function receiveMessage(hosting,m){
   if(!hosting&&m.a==='state'&&m.seq>prevSeq){
    const g=m.val
    if(!g||!['intro','start','fight','ko','end','done'].includes(g.phase)||g.players?.length!==2||!Array.isArray(g.shots)||g.shots.length>20||!Number.isInteger(g.story)||!stories[g.story]||!Number.isInteger(g.line))return
-   if(g.phase==='intro'&&!stories[g.story][g.line]||g.phase==='end'&&!finals[g.win]?.[g.line])return
+   if(['intro','end'].includes(g.phase)&&!sceneLines(g)?.[g.line])return
    prevSeq=m.seq
    if(netState==='joining'){mode='guest';side=1;hidePanel();netState='play'}
    const before=G
@@ -953,7 +1001,7 @@ function sendKeys(){
 function checkAgain(){
  if(rematch[0]&&rematch[1]&&isHost()){
   rematch=[false,false];hidePanel();startMatch((G.story+1)%stories.length)
- }else if($('again'))$('again').textContent=rematch[side]?'RAKİP BEKLENİYOR…':'RÖVANŞI KABUL ET'
+ }else if($('again'))$('again').textContent=rematch[side]?'RAKİP BEKLENİYOR…':'DEVAM ET'
 }
 setInterval(()=>{
  if(!peer)return
@@ -1111,8 +1159,8 @@ function help(exit){
 $('solo').onclick=choose;$('duo').onclick=twosome;$('help').onclick=()=>help(hidePanel)
 function endPanel(){
  let win=G.win
- const top='<div class="badge">'+icon('heart')+'DÜELLO BİTTİ</div>'
- pop(win===2?'BERABERE!':short[win].toLocaleUpperCase('tr')+' KAZANDI!', '<p>'+(win===2?'Dolunayı birlikte izleme sonu.':win===0?'Gözlükler Diacula’da. Toprak’ın kalbi de.':'Deney başarılı. Sarılma aşamasına geçildi.')+'</p>'+button('again','RÖVANŞ','','play')+button('returnHome','ANA MENÜ','dark'),home,top)
+ const top='<div class="badge">'+icon('heart')+''+(G.story===2?'HİKÂYE BİTTİ':'BÖLÜM '+(G.story+1)+' / 3')+'</div>'
+ pop(win===2?'BERABERE!':short[win].toLocaleUpperCase('tr')+' KAZANDI!', '<p>'+(['İlk kalp doldu. Sırada bir pati izi var.','İki kalp doldu. Son bir sır kaldı.','Üç kalp, iki kaşık, bir kedi. ♡'][G.story])+'</p>'+button('again',G.story===2?'YENİDEN OYNA':'SONRAKİ BÖLÜM','','play')+button('returnHome','ANA MENÜ','dark'),home,top)
  $('returnHome').onclick=home
  $('again').onclick=()=>{
   if(online()){rematch[side]=true;send({a:'again'});checkAgain()}
@@ -1143,7 +1191,7 @@ function syncUI(){
  if(G.stop){resetKeys();pausePanel();return}
  if(G.phase==='done'){endPanel();return}
  if(talk){
-  const [i]=lines()[G.line]
+  const [i]=lines()[G.line];$('chapter').textContent=(G.story+1)+' / 3  ·  '+chapters[G.story]+'  '+ '♥'.repeat(G.story+(G.phase==='end'?1:0))+'♡'.repeat(3-G.story-(G.phase==='end'?1:0))
   $('box').classList.toggle('blue',i===1);$('who').textContent=names[i].toLocaleUpperCase('tr')
   $('line').textContent='';dialogTime=performance.now()
   $('next').innerHTML=(G.line===lines().length-1?(G.phase==='intro'?'Düelloya başla':'Sonuç'):'Devam')+icon('play')
