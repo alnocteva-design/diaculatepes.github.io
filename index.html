@@ -325,88 +325,133 @@ safe-buffer/index.js:
 'use strict';
 const $=s=>document.getElementById(s), cv=$('battle'), c=cv.getContext('2d')
 const names=['Diacula','Pusheenessor Toprak'], short=['Diacula','Toprak'], colors=['#ff378e','#38edff']
-const chapters=['Yanlış koordinatlar','Pati izi','İki kaşık']
+const chapters=['Dur bu anıme mı','Hangisi lazımsa','O gece ne dedim?']
 const stories=[
- [[0,'toprak'],
- [0,'ben sana “keşke şu an yanımda olsan” dedim'],
- [0,'niye bi kalenin tepesindeyiz 😭'],
- [1,'öncelikle… iyi geceler bebeğim'],
- [0,'öncelikle gözlüğünün sağ tarafı tütüyo'],
- [1,'kdksksks o düzelir. bak aramızdaki mesafeyi ölçebilir misin'],
- [0,'bir adım falan. niye'],
- [1,'çünkü beş saniye önce kendi odalarımızdaydık'],
- [0,'AŞKIM SEN IŞINLANMAYI MI BULDUN'],
- [1,'yep yep. cihazın iki ucu var. bende horiatiki, sende turkish delight'],
- [0,'peki minik yunanikim neden senin odan yerine buraya geldik'],
- [1,'konum olarak “minik vampirimin evi” yazdım. çok düz düşünüyo alet'],
- [0,'hihihihi. peki şu geri sayım ne'],
- [1,'dolunay batınca geri dönüyoruz. kalmak için şu üç boş kalbi doldurmamız lazım'],
- [0,'ilkinde “yüksekten temas” yazıyo. eğil bi saniye'],
- [1,'bebeğim zıplayarak ısırmak yok tmm mı'],
- [0,'o zaman kaç']],
- [[1,'şimdi hiç kıpırdama. ikinci kalp sesle çalışıyo'],
- [0,'miyav'],
- [1,'aşkım daha frekansı ayarlamadım'],
- [0,'onu ben demedim'],
- [1,'...'],
- [0,'KEDİİİİ'],
- [1,'bebeğim bi saniye. boynunda sallanan şey benim cihazın pili mi'],
- [0,'evet evet. bak pati atınca kalp yanıyo'],
- [1,'gördüm. sen de gördün dimi beni bırakıp kediye ne kadar hızlı koştuğunu'],
- [0,'awww kıskandın mı sen'],
- [1,'yok ya. bilimsel olarak hızını merak ettim'],
- [0,'gel bakim. aynı anda pati atarsak geri verecek bence'],
- [1,'ben fizikçiyim. şu an bi kediyle pazarlık yapıyorum'],
- [0,'ve kaybediosun hihihihi']],
- [[0,'askim üçüncü kalbin altında bi ses kaydı var. açıyom'],
- [1,'hayır hayır HAYIR onu açma'],
- [0,'“deneme kırk iki. bu sefer olursa kapıyı çal. elindeki…”'],
- [0,'“…sufleyi düşürme.”'],
- [1,'...devamında bi şey yok zaten'],
- [0,'toprak sen kaç gecedir uğraşıyosun bununla'],
- [1,'hani bi gün sufle yapcam demiştin ya'],
- [1,'ben de keşke fırından çıkınca yetişebilsem dedim. soğumadan yani'],
- [0,'yaaaaaa. sen gelirsen ben bi tane daha yaparım zaten'],
- [1,'biliyorum bebeğim. ben o ilk kaşığa yetişmek istedim'],
- [0,'...bi dk. üçüncü kalpte niye iki tane düğme var'],
- [1,'aynı anda basıcaz. ama birbirimize dokunmazsak cihaz bizi ayrı ayrı geri yollar'],
- [0,'o zaman son bi düello. kazanan iki düğmeye de basıcak'],
- [1,'kaybeden napıcak'],
- [0,'kazananı sıkı sıkı tutucak. hesapla bakalım şimdi nasıl ayırıcak bizi']]
+ [[0,'askim sufleyi fırına attım. sen aç diziyi geliyom'],
+ [1,'tamam bebeğim. Monster açıyorum'],
+ [0,'high mı'],
+ [1,'…'],
+ [0,'ne'],
+ [1,'Almanya. doktor. seri katil.'],
+ [0,'dur bu anıme mı'],
+ [1,'BUNU İLK ANLATTIĞIMDA DA AYNISINI SORDUN'],
+ [0,'ÖEŞDÖEPDMDPFMEDPELD'],
+ [1,'sonra “ay bunu izleyelim” dedin. ben de saf gibi seni bekledim kdksks'],
+ [0,'ya sen bana bi ara “monster higha ne kadar benziosun” dedin. ben de oraya gittim direkt'],
+ [1,'aşkım senin hafızan bi iyi bi kötü'],
+ [0,'İşime nasıl gelirse……….'],
+ [1,'peki. sufle pişene kadar üç el. kazanan bu akşam ne izliceğimizi seçsin'],
+ [0,'kabul. ama o gözlüğü çıkar. düzelttiğin an bütün bölümü anlatmaya başlıyosun'],
+ [1,'yep yep. hazır mısın? ilk soru. doktor kimi kurtarıyo?']],
+ [[1,'ikinci soru. yazın beraber ne yapıcaktık?'],
+ [0,'Horiatiki yiyip yüzcez'],
+ [1,'oha o kadar hızlı nası'],
+ [0,'Tekirdağ köftesi de'],
+ [1,'onu ben bile unutmuştum'],
+ [0,'bi de çoban salataya aşığım demiştin. onu da unutmadım maalesef'],
+ [1,'MAALESEF?'],
+ [0,'ben sana romantik romantik “senle her şeyi denicem” diyorum'],
+ [0,'sen bana “Çoban salataya aşığım btw”'],
+ [1,'WQKTOĞWQTJWQTWO'],
+ [1,'tamam da sen bana ne dedin onu hatırlıyon mu'],
+ [0,'my turkish delight greek yoghurt bulgarian bruschetta'],
+ [1,'bebeğim ben tek kişiyim'],
+ [0,'olsun. şimdi kaç minik yunanikim'],
+ [1,'Ben de seke seke kaçarım'],
+ [0,'zıplayarak ısırma hakkımı kullanıcam o zaman']],
+ [[0,'son soruyu ben sorucam. hani bana Monster’ı bi daha anlattığın gece var ya'],
+ [1,'hani hatırlamıyodun'],
+ [0,'doktor almanyada. adam kadını bırakıp gidiyo. başta kadına sinir oluyosun sonra fikrin değişiyo'],
+ [1,'...sen benimle dalga mı geçiyosun yarım saattir'],
+ [0,'hihihihi biraz'],
+ [0,'peki ben o gün bi süper güç seçtim. neydi'],
+ [1,'ölümsüzlük. vampir olabilmek için'],
+ [0,'yes yes. sonra sen bana ne sordun'],
+ [1,'Beni ısırmıcan mı'],
+ [0,'peki ben sana ne cevap verdim'],
+ [1,'ısırıcam tabiki bebeğim dedin'],
+ [0,'hemen altındaki mesajı soruyorum'],
+ [1,'…'],
+ [0,'hani hafızan çok iyiydi pusheenessor'],
+ [1,'bi dk. elimi kumandadan çekince hatırlıcam galiba'],
+ [0,'son el o zaman. ben kazanırsam o mesajı sesli okuyosun'],
+ [1,'ben kazanırsam sen söylüyosun. mesajı açmak yok ama']]
 ]
 const endings=[
  [
-  [[0,'ısırmadım bak. burnuna bi tane öpücük kondurdum'],[1,'damnn. ilk kalp doldu, benimki de durdu bi an']],
-  [[1,'yakaladım seni. inmek ister misin'],[0,'hayır sırtında kalıcam. ilk kalp de yandı zaten hihihihi']],
-  [[0,'kafalarımız birbirine çarptı ya 😭'],[1,'ilk kalp yandı ama. yüksekten temas sayılıyomuş']]
+  [[0,'çocuğu kurtarıyo. aynı çocuk büyüyünce de peşinden koşuyo. ver kumandayı'],[1,'bunu biliyosun da adını mı bilmiyosun bebeğim']],
+  [[1,'çocukken kurtardığı kişiyi sonra durdurmaya çalışıyo. bak bu kadar kolaydı'],[0,'ya cevabı biliyodum da yumruklardan sıra gelmedi']],
+  [[0,'aynı anda söyledik. çocuğu kurtarıyo işte'],[1,'sen biliyodun da niye bana baştan anlattırdın']]
  ],
  [
-  [[0,'hihihihi gördün mü son patiyi'],[1,'gördüm bebeğim. kedi de seni alkışladı sanırım']],
-  [[1,'yep yep. son pati benden'],[0,'ya sen resmen kediyle takım oldun']],
-  [[0,'aynı anda vurduk!!'],[1,'ve kedi de aynı anda ikimizi birden tırmaladı kdksks']]
+  [[0,'yakaladım. nom nom'],[1,'önlüğümde iki tane diş izi var aşkım']],
+  [[1,'yep yep. ısırılmadan kurtuldum'],[0,'bi koluna bak istersen hihihihi']],
+  [[0,'aynı anda ısırmak ne demek ya'],[1,'vampirik güçlerim henüz yok… denedim sadece']]
  ],
  [
-  [[0,'kazandım. sarıl şimdi'],[1,'bırakmam ama'],[0,'zaten bütün plan o aşkım']],
-  [[1,'iki düğme de bende. hazır mısın minik vampirim'],[0,'bi saniye önlüğünün içine gircem'],[1,'kdksksks tamamdır. şimdi tam oldu']],
-  [[1,'aynı anda düştük. düğmelere kim basıcak'],[0,'şşşt bak bizimki geliyo'],[1,'iki pati… iki düğme… sen bi dâhisin minik kedi']]
+  [[0,'tamam. şimdi sesli oku bakalım'],[1,'okumama gerek yok ki bebeğim. senin yazdığın gibi bile aklımda'],[1,'“sen yoksan ölümsüzlüğü napim bn”']],
+  [[1,'kazandım. söyle bakalım minik vampirim'],[0,'ya şimdi yüzüme bakınca utanıyorum'],[1,'tmm gözlüğü çıkardım. göremiyorum'],[0,'sen yoksan ölümsüzlüğü napim bn']],
+  [[0,'berabere. üçe kadar sayıcam aynı anda söyleyelim'],[1,'bir… iki…'],[0,'sen yoksan ölümsüzlüğü napim bn'],[1,'“sen yoksan ölümsüzlüğü napim bn”']]
  ]
 ]
 const epilogues=[
- [[1,'şey… az önce cebimde bi şey vardı'],[0,'niye o çalılardan miyav sesi geliyo']],
- [[1,'pili bıraktı! ikinci kalp de doldu'],[0,'dur. pilin arkasına niye benim adımı kazıdın'],[1,'onu birazdan anlatırım. ay batıyo, gel']],
- [[0,'...toprak?'],[1,'burdayım'],[0,'burası benim mutfağım. SEN BENİM MUTFAĞIMDASIN'],[1,'yep yep. bi de arkana dön'],[0,'sufle… hâlâ sıcak. iki tane de kaşık koymuşsun'],[1,'bu arada ışınlanmanın çok ufak bi yan etkisi var'],[0,'noldu'],[1,'mutfakta artık bi kedimiz var'],[0,'hihihihi. bi daha basıyım mı'],[1,'yok bebeğim. biraz burada kalalım'],[0,'yes yes. ilk kaşık senin ♡']]
+ [[0,'neyse aşkım bi şey sorcam. sen bana bunu anlatırken ben ne yapıyodum'],[1,'konuyu değiştiriyodun. şu an yaptığın gibi'],[0,'hihihihi. tamam başka bi şey sor bak hatırlıyo muyum']],
+ [[1,'ama bak işte. hangi salatayı sevdiğimi kelimesi kelimesine hatırlıyosun'],[1,'senin hafızan seçici'],[0,'brz'],[1,'bazen hiçbişeyi unutmam oluyon. sonra unutuon'],[0,'hangisi lazimsa']],
+ [[1,'ben o mesajı okuyunca bi süre ekrana baktım biliyo musun'],
+ [0,'biliyom. o kadar bekleyip sadece muahhh yazdın'],
+ [1,'kdksksks onu da mı hatırlıyosun'],
+ [0,'askim ben sana ilk ne zaman unutkanım dedim hatırlıyo musun'],
+ [1,'ilk günlerde. “bunu da hatirlat bana ben cok unutkanim” dedin'],
+ [0,'sen de “Hatırlatırım. Benim hafızam çok iyidir” dedin'],
+ [1,'sonra iki kelime yazdın'],
+ [0,'kayıp parçam'],
+ [1,'yep yep ♡'],
+ [0,'…'],
+ [1,'…'],
+ [0,'TOPRAK SUFLE'],
+ [1,'çıkardım ben onu. kaşıklar da burda'],
+ [0,'awww. hadi gel yanıma. Monster açalım'],
+ [1,'high mı']]
 ]
 const finales=endings.map((row,i)=>row.map(branch=>branch.concat(epilogues[i])))
 const echoes=[
  [],
- ['burnumdaki öpücüğün izini silmeden denicem bunu','sırtımdan inmesen de olur bebeğim','kafam hâlâ zonkluyo bu arada'],
- ['son patiyi ben attım diye şifreyi de ben çözdüm','kediyle takım oldun ama şifreyi ben çözdüm','kolumdaki pati izine bakarken şifreyi buldum']
+ ['kumanda sende kalsın ama bu sefer ipucu vermiyorum','kumandayı arkana saklama askim iki el daha var','kumandayı ortaya koyalım o zaman'],
+ ['önlüğümü bırak da son soruyu sor bari','bak diş izini bile hatırlatmam gerekti sana','tamam iki vampir olduk. sor bakalım']
 ]
 function sceneLines(g){
  if(g.phase==='end')return finales[g.story]?.[g.win]
  const base=stories[g.story]
- if(g.story&&echoes[g.story]?.[g.previous])return [[g.story===1?1:0,echoes[g.story][g.previous]],...base]
+ if(g.story&&echoes[g.story]?.[g.previous])return [[g.story===1&&g.previous===1?0:1,echoes[g.story][g.previous]],...base]
  return base
+}
+const banter=[
+ [
+  ['ay bunu izleyelim','Doktoru biliyorum ya!','Anime severim zaten','Gözlüğü çıkar askim'],
+  ['Sen Monster animesini nasıl hatırlamazsın?!','Almanya diyorum!','Ana karakter doktor!','Monster kesinlikle izlenmeli!']
+ ],
+ [
+  ['Çoban salataya mı âşıksın?!','Tekirdağ köftesi de!','Nom nom!','O sadece sana özel'],
+  ['Ben de seke seke kaçarım!','Wuhuw!','Horiatiki yiyip yüzcez!','Bi de peynirli!']
+ ],
+ [
+  ['Hani hafızan çok iyiydi?','Hangisi lazımsa!','Mesajı açmak yok!','İşime nasıl gelirse…'],
+  ['Senin hafızan seçici!','Beni ısırmıcan mı?','B12 verin benim bebeğimeee!','Bi ipucu versen?']
+ ]
+]
+function onStrike(i,big,attacker){
+ const row=banter[G.story][i]
+ if(!attacker.said)attacker.said=0
+ const monster=i===1&&G.story===0&&!big&&!attacker.monster
+ if(!monster&&attacker.bubble>0)return
+ if(monster)attacker.monster=true
+ const offset=i===1&&G.story===0?1:0
+ const answer=!i&&!G.story&&G.players[1].monster&&!attacker.answered;if(answer)attacker.answered=true;const phrase=monster?row[0]:answer?'İşime nasıl gelirse…':big?[
+  ['Ben Monster High sandım!','Almanya. Doktor. Seri katil!'],
+  ['Zıplayarak ısırıcam!','Greek yoghurt mı?!'],
+  ['Isırıcam tabiki bebegim','Benim hafızam çok iyidir!']
+ ][G.story][i]:row[offset+(attacker.said++%(row.length-offset))]
+ speak(attacker,phrase,monster?2.8:1.85)
 }
 const LEFT=1,RIGHT=2,JUMP=4,GUARD=8,HIT=16,POWER=32
 const floor=744, step=1/120, maxX=1485, minX=115
@@ -435,13 +480,13 @@ function movePhase(phase){
  G.phase=phase;G.phaseTime=G.line=0
  if(phase==='start'){G.players.forEach((p,i)=>p.x=i?1190:410);sfx('count')}
  if(phase==='fight'){sfx('go');taps=[0,0];remoteTap=0}
- if(phase==='ko'){sfx('ko');G.shots=[];G.players.forEach(p=>{p.bubble=0;p.attack=p.delay=0;p.guard=false})}
- if(phase==='end'){G.players.forEach((p,i)=>{p.x=i?1080:520;p.face=i?-1:1;p.y=p.v=p.vy=p.stun=0});sparks=[]}
+ if(phase==='ko'){sfx('ko');G.shots=[];G.players.forEach(p=>{p.attack=p.delay=0;p.guard=false})}
+ if(phase==='end'){G.players.forEach((p,i)=>{p.bubble=0;p.x=i?1080:520;p.face=i?-1:1;p.y=p.v=p.vy=p.stun=0});sparks=[]}
  syncUI();if(isHost())snapshot()
 }
 function advance(skip=false){
  if(!talking()||G.stop)return
- if(!skip&&performance.now()-dialogTime<lines()[G.line][1].length*19){
+ if(!skip&&dialogTime&&performance.now()-dialogTime<lines()[G.line][1].length*19){
   dialogTime=0;typeLine();return
  }
  if(mode==='guest'){send({a:'next',line:G.line,phase:G.phase,skip});return}
@@ -501,11 +546,10 @@ function damage(i,j,big,dir){
  q.hp=Math.max(0,q.hp-pts);q.knock=(block?175:big?830:405)*dir
  q.flinch=.15
  if(!block){
-  q.attack=q.delay=0;q.stun=big?.34:.21;q.bubble=0;q.combo=0
+  q.attack=q.delay=0;q.stun=big?.34:.21;q.combo=0
   if(big||q.hp===0)q.vy=big?420:300
   p.combo=p.chain>0?p.combo+1:1;p.chain=1.04
-  if(q.hp<=37&&!q.tag){q.tag=1;speak(q,j?'Daha bitmedi!':'Hıh, göreceksin!',1.15)}
-  if(!big&&p.combo===3)speak(p,i?'yep yep!':'hihihihi')
+  onStrike(i,big,p)
  }
  signal(block?'guard':big?'blast':'punch',q.x-64*dir,floor-q.y-151,block?j:i,block?'BLOK!':p.combo>=2?p.combo+' VURUŞ!':big?'KRİTİK!':'')
  freeze=block?.015:big?.07:.042
@@ -524,7 +568,7 @@ function tickPlayer(i,bits,dt){
   if(jump&&!p.jumping&&p.y===0){p.vy=1150;signal('dust',p.x,floor-6,i);sfx('jump')}
   if(bits&POWER&&p.energy===100){
    p.attack=2;p.delay=.62;p.energy=0
-   speak(p,i?'fizik bebeğim!':'ısırıcammm!',1.12)
+
    signal('cast',p.x+p.face*110,floor-160-p.y,i)
   }else if(bits&HIT){
    p.attack=1;p.delay=.43;p.knock=p.face*318
@@ -670,12 +714,7 @@ function renderFighter(i,t,dt){
   ellipse(x+a*115,y-148,35,35,colors[i]);ellipse(x+a*115,y-148,22,22,'#fff');c.restore()
  }
  const left=Math.min(1435,Math.max(x,165))
- if(p.bubble>0){
-  const width=Math.max(p.quip.length*16+36,155),bx=clamp(left,20+width/2,1580-width/2),by=Math.max(172,y-h-55)
-  c.fillStyle='#fff';c.strokeStyle='#170c28';c.lineWidth=5;c.beginPath();c.roundRect(bx-width/2,by-30,width,58,19);c.fill();c.stroke()
-  poly([[bx-16,by+24],[bx+18,by+24],[bx-1,by+44]],'#fff')
-  text(p.quip,bx,by,26,'#17112a',0,'Rubik')
- }else if(G.phase!=='ko'&&(mode==='local'||side===i)){
+ if(G.phase!=='ko'&&(mode==='local'||side===i)){
   const ty=Math.max(y-h-50,166)
   text(mode==='local'?(i?'P2':'P1'):'SEN',x,ty,29,'white',6)
   poly([[x-11,ty+18],[x+11,ty+18],[x,ty+29]],colors[i],'#100821',3)
@@ -749,6 +788,28 @@ function hud(){
  poly([[712,39],[888,39],[861,118],[800,138],[739,118]],'#170d2b','#fff',4)
  text(String(Math.ceil(G.clock)).padStart(2,'0'),800,85,79,G.clock<11?'#ff467c':'#fff',0)
 }
+function drawBanter(){
+ G.players.forEach((p,i)=>{
+  if(!(p.bubble>0))return
+  const label=short[i],color=colors[i],center=i?1190:410
+  c.save()
+  c.font='bold 34px Rubik'
+  const words=p.quip.split(' '),rows=['']
+  for(const word of words){
+   const key=rows.length-1,phrase=(rows[key]+' '+word).trim()
+   if(c.measureText(phrase).width>635)rows.push(word)
+   else rows[key]=phrase
+  }
+  const w=Math.max(225,...rows.map(s=>c.measureText(s).width+58)),h=rows.length*41+30
+  c.fillStyle='#160e2af5';c.strokeStyle=color;c.lineWidth=4
+  c.beginPath();c.roundRect(center-w/2,168,w,h,18);c.fill();c.stroke()
+  c.fillStyle=color;c.beginPath();c.roundRect(center-w/2+14,147,143,36,6);c.fill()
+  text(label,center-w/2+85,166,30,'#120b23',0)
+  rows.forEach((s,n)=>text(s,center,207+41*n,34,'#fff',0,'Rubik'))
+  c.restore()
+ })
+}
+
 function paint(dt,now){
  if(!G)return
  const t=G.stop?G.time:now/1000
@@ -767,7 +828,7 @@ function paint(dt,now){
  if(!talking()&&G.phase!=='done'){
   for(const q of G.shots)projectile(q,t)
   renderFx(dt)
-  hud()
+  hud();if(G.phase==='fight'||G.phase==='ko'&&G.phaseTime<1.25)drawBanter()
   if(G.phase==='start'||G.phase==='ko'){
    const ko=G.phase==='ko',str=ko?(G.win===2?'BERABERE!':G.clock===0?'SÜRE DOLDU!':'K.O.!'):G.phaseTime<1.22?'HAZIR MISIN?':'DÖVÜŞ!'
    c.save();c.translate(800,330);c.rotate(-.07)
@@ -1160,7 +1221,7 @@ $('solo').onclick=choose;$('duo').onclick=twosome;$('help').onclick=()=>help(hid
 function endPanel(){
  let win=G.win
  const top='<div class="badge">'+icon('heart')+''+(G.story===2?'HİKÂYE BİTTİ':'BÖLÜM '+(G.story+1)+' / 3')+'</div>'
- pop(win===2?'BERABERE!':short[win].toLocaleUpperCase('tr')+' KAZANDI!', '<p>'+(['İlk kalp doldu. Sırada bir pati izi var.','İki kalp doldu. Son bir sır kaldı.','Üç kalp, iki kaşık, bir kedi. ♡'][G.story])+'</p>'+button('again',G.story===2?'YENİDEN OYNA':'SONRAKİ BÖLÜM','','play')+button('returnHome','ANA MENÜ','dark'),home,top)
+ pop(win===2?'BERABERE!':short[win].toLocaleUpperCase('tr')+' KAZANDI!', '<p>'+(['Bir el bitti. Sırada yaz planları var.','Son soruyu Diacula soracak. Eski mesajlara bakmak yasak.','Sufle hazır. Bu akşam Monster izliyoruz. ♡'][G.story])+'</p>'+button('again',G.story===2?'YENİDEN OYNA':'SONRAKİ BÖLÜM','','play')+button('returnHome','ANA MENÜ','dark'),home,top)
  $('returnHome').onclick=home
  $('again').onclick=()=>{
   if(online()){rematch[side]=true;send({a:'again'});checkAgain()}
